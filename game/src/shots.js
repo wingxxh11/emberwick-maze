@@ -114,8 +114,8 @@ export function applyShotScene(game, shot, startLevel, revealAround) {
     game.keeper.previousCell = stand;
     void toExit;
     revealAround(game, game.exit, 5);
-    game.wardens[0].cell = pathFraction(game.solution, 0.8);
-    game.wardens[0].previousCell = game.wardens[0].cell;
+    // A warden still closing in behind the keeper, visible in frame.
+    placeWardenNear(game, game.wardens[0], 6);
     game.wardens[1].cell = pathFraction(game.solution, 0.55);
     game.wardens[1].previousCell = game.wardens[1].cell;
     game.mode = 'clear';

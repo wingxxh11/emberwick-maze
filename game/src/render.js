@@ -267,7 +267,7 @@ function drawExitGate(ctx, game, view, now) {
 
 function drawKeeper(ctx, game, view, now) {
   const pos = lerpCell(view, game.size, game.keeper.previousCell, game.keeper.cell, game.tickPhase);
-  const r = Math.max(game.viewMode === 'full' ? 19 : 13, view.cell * 0.42);
+  const r = Math.max(game.viewMode === 'full' ? 19 : 16, view.cell * 0.48);
   ctx.save();
   ctx.translate(pos.x, pos.y);
   // Lantern light pool.
@@ -336,7 +336,7 @@ function drawWarden(ctx, game, view, warden, now) {
   const { x, y } = cellXY(game.size, warden.cell);
   if (x < view.camX - 1 || x >= view.camX + view.cols + 1 || y < view.camY - 1 || y >= view.camY + view.rows + 1) return;
   const pos = lerpCell(view, game.size, warden.previousCell, warden.cell, game.tickPhase);
-  const r = Math.max(game.viewMode === 'full' ? 19 : 13, view.cell * 0.43);
+  const r = Math.max(game.viewMode === 'full' ? 19 : 16, view.cell * 0.49);
   ctx.save();
   ctx.translate(pos.x, pos.y + Math.sin(now / 300 + warden.spawn) * 2);
   // A violet halo ring keeps the threat findable at any zoom.
